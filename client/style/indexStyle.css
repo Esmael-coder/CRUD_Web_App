@@ -1,0 +1,106 @@
+#first-header {
+    border-bottom: 1px solid #DFC0B9;
+    height: 7vh;
+    max-width: 70vw;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+}
+
+
+#first-header > nav {
+    border: 1px solid #DFC0B9;
+    border-radius: 50px;
+    display: inline-block;
+    margin-right: 2%;
+    padding: 9px;
+}
+
+nav > ul {
+    display: flex;
+    gap: 30px;
+}
+
+#title {
+    text-align: center;
+    padding-top: 10%;
+    padding-bottom: 20px;
+}
+main {
+    min-height: 100vh;
+    max-width: 70vw;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* formulário e inputs */
+main > form {
+    min-width: fit-content;
+    width: 80%;
+    max-width: 700px;
+    
+}
+
+#form-container{
+    border: 1px solid #DFC0B9;
+    padding: 25px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+#group-input-container{
+    display: flex;
+    gap: 15px;
+    
+}
+
+.label-input{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.label-input > label{
+    font-size: 0.75rem;
+    font-weight: 450;
+    margin-bottom: 2px;
+}
+
+.label-input > input{
+    padding: 9px;
+    border: 1px solid #DFC0B9;
+    border-radius: 12px;
+}
+
+
+#message {
+    border: 1px solid #DFC0B9;
+    min-height: 80px;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.btn{
+   background-color: #932C17;
+   border: 1px solid #932C17; 
+   stroke: none;
+   padding: 5px 20px;
+   border-radius: 50px;
+   color: white; 
+
+}
+
+.btn-form{
+    width: 100%;
+    padding: 10px;
+    cursor: pointer;
+    align-self: self-end;
+}
+
+
+
