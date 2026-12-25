@@ -1,39 +1,8 @@
-#first-header {
-    border-bottom: 1px solid #DFC0B9;
-    height: 7vh;
-    max-width: 70vw;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: end;
-}
-
-
-#first-header > nav {
-    border: 1px solid #DFC0B9;
-    border-radius: 50px;
-    display: inline-block;
-    margin-right: 2%;
-    padding: 9px;
-}
-
-nav > ul {
-    display: flex;
-    gap: 30px;
-}
 
 #title {
     text-align: center;
     padding-top: 10%;
     padding-bottom: 20px;
-}
-main {
-    min-height: 100vh;
-    max-width: 70vw;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
 }
 
 /* formulário e inputs */
@@ -85,15 +54,6 @@ main > form {
     border-radius: 12px;
 }
 
-.btn{
-   background-color: #932C17;
-   border: 1px solid #932C17; 
-   stroke: none;
-   padding: 5px 20px;
-   border-radius: 50px;
-   color: white; 
-
-}
 
 .btn-form{
     width: 100%;

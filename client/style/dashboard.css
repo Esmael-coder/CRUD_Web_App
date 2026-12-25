@@ -1,0 +1,49 @@
+
+#table-container {
+    width: 90%;
+    margin: 10% auto;
+    overflow-x: auto;
+}
+
+#contact-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#contact-table th, #contact-table td {
+    padding: 9px;
+    border-bottom: 1px solid #DFC0B9;
+}
+
+/* Estilo base dos botões */
+.btn-action {
+    padding: 10px 17px;
+    border: 1px solid #DFC0B9;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    background-color: white;
+}
+
+/* Botão Editar */
+.btn-edit {
+    color: #186777;
+    margin-right: 5px;
+}
+
+.btn-edit:hover {
+    background-color: #D3DFF2;
+}
+
+/* Botão Eliminar */
+.btn-delete {
+    color: #BA1A1A;
+}
+
+.btn-delete:hover {
+    background-color: #F5CECA;
+}
