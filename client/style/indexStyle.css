@@ -21,7 +21,7 @@ main > form {
     flex-direction: column;
 }
 
-#group-input-container{
+.group-input-container{
     display: flex;
     gap: 15px;
     
@@ -44,6 +44,24 @@ main > form {
     padding: 9px;
     border: 1px solid #DFC0B9;
     border-radius: 12px;
+}
+
+.label-input.error input,
+.label-input.error textarea{
+    border: 1px solid #BA1A1A;
+}
+
+.error-message{
+    font-size: 0.75rem;
+    color: #BA1A1A;
+    margin-top: 3px;
+    visibility: hidden;
+   
+}
+
+/* é aplicado apenas quando há erro */
+.label-input.error .error-message{
+    visibility: visible;
 }
 
 
