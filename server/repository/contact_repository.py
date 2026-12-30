@@ -4,7 +4,7 @@ def get_all_contacts():
     conn = get_db_connection()
     contacts = conn.execute("SELECT * FROM contacts").fetchall()
     conn.close()
-    return [tuple(contact) for contact in contacts]
+    return [dict(contact) for contact in contacts]
 
 def get_contact_by_id(contact_id):
     conn= get_db_connection()

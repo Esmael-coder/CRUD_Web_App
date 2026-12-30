@@ -1,8 +1,11 @@
 import { contacts } from "./constants.js";
+import { getContacts} from "./api.js";
 const tbody = document.getElementById("table-body")
 
-window.onload = () => {
+window.onload = async () => {
+    const contacts = await getContacts();
     contacts.forEach((contact) => {
+        console.log(contact);
         const tr = document.createElement("tr");
         const tdName = document.createElement("td");
         const tdEmail = document.createElement("td");
