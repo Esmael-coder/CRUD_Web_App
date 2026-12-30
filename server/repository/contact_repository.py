@@ -4,7 +4,7 @@ def get_all_contacts():
     conn = get_db_connection()
     contacts = conn.execute("SELECT * FROM contacts").fetchall()
     conn.close()
-    return [dict(contact) for contact in contacts]
+    return [tuple(contact) for contact in contacts]
 
 def get_contact_by_id(contact_id):
     conn= get_db_connection()
@@ -12,7 +12,7 @@ def get_contact_by_id(contact_id):
         "SELECT * FROM contacts WHERE id = ?", (contact_id)
     ).fetchone()
     conn.close()
-    return dict(contact) if contact else None
+    return tuple(contact) if contact else None
 
 def create_contact(contact_data):
     conn = get_db_connection()
@@ -46,9 +46,9 @@ def update_contact(contact_id, contact_data):
         (
             contact_data["name"],
             contact_data["email"],
-            contact_data.get("phone", ""),
-            contact_data.get("company", ""),
-            contact_data.get("message", ""),
+            contact_data.get("phone"),
+            contact_data.get("company"),
+            contact_data.get("message"),
             contact_id,
         ),
     )

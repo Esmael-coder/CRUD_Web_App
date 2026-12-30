@@ -1,7 +1,6 @@
 from pathlib import Path
 from flask import Flask
 from routes.contact_route import create_contact_route
-
 from connection.connection import init_db
 
 app = Flask(__name__)
