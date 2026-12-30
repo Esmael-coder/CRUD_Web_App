@@ -4,31 +4,43 @@ from pydantic import ValidationError
 from schema.contact_schema import ContactSchema
 
 # TODO: implement data validation and error handling
+# TODO: implementar logging para registrar o erro
 
 def create_contact_route(app):
 
+    server_error_response = {"type": "server_error"}
+
     @app.route("/contacts", methods=["GET"])
     def get_contacts():
-        contacts = contact_repository.get_all_contacts()
-        return jsonify(contacts), 200
+        try:
+            contacts = contact_repository.get_all_contacts()
+            return jsonify(contacts), 200
+        except Exception as error:
+            return jsonify(server_error_response), 500
     
 
     @app.route("/contacts/<contact_id>", methods=["GET"])
     def get_contact(contact_id):
-        contact = contact_repository.get_contact_by_id(contact_id)
-        if contact:
-            return jsonify(contact), 200
-        else:
-            return jsonify({"errors": "Contact not found"}), 404
-        
+        try:
+            contact = contact_repository.get_contact_by_id(contact_id)
+            if contact:
+                return jsonify(contact), 200
+            else:
+                return jsonify({"errors": "Contact not found"}), 404
+        except Exception as error:
+            return jsonify(server_error_response), 500
 
     @app.route("/contacts/register", methods=["POST"])
     def create_contact():
         try:
             contact = ContactSchema.model_validate(request.get_json())
             contact_repository.create_contact(contact.model_dump())
+            return jsonify({"message": "Contact created successfully"}), 201
         except ValidationError as error:
-            return jsonify({"erros": [item["msg"] for item in error.errors()]}), 400
+            return jsonify({"type": "validation_error"}), 400
+
+        except Exception as error:
+            return jsonify(server_error_response), 500
 
         
     @app.route("/contacts/update/<contact_id>", methods=["PUT"])
@@ -37,15 +49,16 @@ def create_contact_route(app):
             new_contact = ContactSchema.model_validate(request.get_json())
             contact_from_db = contact_repository.get_contact_by_id(contact_id)
             if contact_from_db is None:
-                return jsonify({"errors": "contact not found"}), 404
-            response = contact_repository.update_contact(contact_id, new_contact.model_dump())
-            if response == True:
-                return jsonify({"erros": "Contact updated successfully"}), 200
-            else:
-                return jsonify({"errors": "Failed to update contact, try again"}), 500
+                return jsonify({"type": "contact not found"}), 404
+
+            contact_repository.update_contact(contact_id, new_contact.model_dump())
+            return jsonify({"message": "Contact updated successfully"}), 200
             
         except ValidationError as error:
-            return jsonify({"erros": [item["msg"] for item in error.errors()]}), 400
+            return jsonify({"type": "validation_error"}), 400
+
+        except Exception as error:
+            return jsonify(server_error_response), 500
 
         
            
@@ -53,12 +66,13 @@ def create_contact_route(app):
 
     @app.route("/contacts/delete/<contact_id>", methods=["DELETE"])
     def delete_contact(contact_id):
-        contact = contact_repository.get_contact_by_id(contact_id)
-        if not contact:
-            return jsonify({"error": "Contact not found"}), 404
-        
-        response = contact_repository.delete_contact(contact_id)
-        if response == True:
+        try:
+            contact = contact_repository.get_contact_by_id(contact_id)
+            if contact is None:
+                return jsonify({"error": "Contact not found"}), 404
+            
+            contact_repository.delete_contact(contact_id)
             return jsonify({"message": "Contact deleted successfully"}), 200
-        else:
-            return jsonify({"error": "Failed to delete contact, try again"}), 500    
+
+        except Exception as error:
+            return jsonify(server_error_response), 500

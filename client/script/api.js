@@ -5,14 +5,13 @@ const API_BASE_URL = "http://localhost:5152";
 export const getContacts = async () => {
     try {
         const response = await fetch(`${API_BASE_URL}/contacts`);
-        if (!response.ok) {
-            throw new Error('Failed to fetch contacts');
+        if (response.status === 500) {
+            
         }
         const data = await response.json();
         return data;
     } catch (error) {
-        console.error('Error fetching contacts:', error);
-        throw error;
+        alert("Erro ao buscar contatos. Por favor, verifique sua conexão com a internet.");
     }   
 };
 
@@ -26,22 +25,27 @@ export const createContact = async (contact) => {
             body: JSON.stringify(contact)
         });
 
-        const data = await response.json();
         if (!response.ok) {
-            const errorMessage = data.message || 'Failed to create contact';
-            return { message: errorMessage };
+            const errorMessage = await response.json();
+            if(errorMessage.type === "validation_error") {
+                window.alert("Dados inválidos");
+            } else if(errorMessage.type === "server_error") {
+                window.alert("Erro no servidor. Por favor, tente novamente mais tarde.");
+            }
+            return 
         }
-        return data;
 
+        const data = await response.json();
+        return data;
+        
     } catch (error) {
-        console.error('Error creating contact:', error);
-        throw error;
+        window.alert("Erro ao criar contato. Por favor, verifique sua conexão com a internet.");
     }
 }
 
 export const updateContact = async (contactId, updatedContact) => {
     try {
-        const response = await fetch(`${API_BASE_URL}contacts/${contactId}`, {
+        const response = await fetch(`${API_BASE_URL}contacts/update/${contactId}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
@@ -49,32 +53,45 @@ export const updateContact = async (contactId, updatedContact) => {
             body: JSON.stringify(updatedContact)
         });
 
-        const data = await response.json();
         if (!response.ok) {
-            const errorMessage = data.message || 'Failed to update contact';
-            return { message: errorMessage };
+            const errorMessage = await response.json();
+            if(errorMessage.type === "validation_error") {
+                window.alert("Dados inválidos");
+            } else if(errorMessage.type === "server_error") {
+                window.alert("Erro no servidor. Por favor, tente novamente mais tarde.");
+            } else if(response.status === 404) {
+                window.alert(errorMessage.type);
+                return;
+            }
         }
-        return data;
+        
+        window.alert("Contato atualizado com sucesso!");
 
     } catch (error) {
-        console.error('Error updating contact:', error);
+        window.alert("Erro ao atualizar contato. Por favor, verifique sua conexão com a internet.");
         throw error;
     }
 }
 
 export const deleteContact = async (contactId) => {
     try {
-        const response = await fetch(`/api/contacts/${contactId}`, {
+        const response = await fetch(`${API_BASE_URL}/contacts/delete/${contactId}`, {
             method: 'DELETE'
         });
 
         if (!response.ok) {
-            throw new Error('Failed to delete contact');
+            const errorMessage = await response.json();
+            if(errorMessage.type === "server_error") {
+                window.alert("Erro no servidor. Por favor, tente novamente mais tarde.");
+            } else if(response.status === 404) {
+                window.alert(errorMessage.type);
+                return;
+            }
         }
-        return { message: 'Contact deleted successfully' };
+        
+        window.alert("Contato deletado com sucesso!");
 
     } catch (error) {
-        console.error('Error deleting contact:', error);
-        throw error;
+        window.alert("Erro ao deletar contato. Por favor, verifique sua conexão com a internet.");
     }
 }

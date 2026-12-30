@@ -12,7 +12,7 @@ def get_contact_by_id(contact_id):
         "SELECT * FROM contacts WHERE id = ?", (contact_id)
     ).fetchone()
     conn.close()
-    return tuple(contact) if contact else None
+    return dict(contact) if contact else None
 
 def create_contact(contact_data):
     conn = get_db_connection()
@@ -32,7 +32,6 @@ def create_contact(contact_data):
     )
     conn.commit()
     conn.close()
-    return True
 
 def update_contact(contact_id, contact_data):
     conn = get_db_connection()
@@ -54,7 +53,6 @@ def update_contact(contact_id, contact_data):
     )
     conn.commit()
     conn.close()
-    return True
 
 def delete_contact(contact_id):
     conn = get_db_connection()
@@ -62,4 +60,3 @@ def delete_contact(contact_id):
     cursor.execute("DELETE FROM contacts WHERE id = ?", (contact_id,))
     conn.commit()
     conn.close()
-    return True
