@@ -1,0 +1,12 @@
+# Ambiente virtual
+.venv/
+
+# Variáveis de ambiente
+.env
+
+# Ficheiros Python temporários
+__pycache__/
+*.pyc
+
+# Base de dados 
+*.db

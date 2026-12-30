@@ -1,7 +1,7 @@
 from flask import jsonify, request
 from repository import contact_repository
 
-# TODO: data validation and error handling
+# TODO: implement data validation and error handling
 
 def create_contact_route(app):
 
