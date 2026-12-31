@@ -11,9 +11,10 @@ export const getContacts = async () => {
         const data = await response.json();
         return data;
     } catch (error) {
-        alert("Erro ao buscar contatos. Por favor, verifique sua conexão com a internet.");
+        alert("ocorreu um erro ao carregar contatos.");
     }   
 };
+
 
 export const createContact = async (contact) => {
     try {
@@ -32,14 +33,12 @@ export const createContact = async (contact) => {
             } else if(errorMessage.type === "server_error") {
                 window.alert("Erro no servidor. Por favor, tente novamente mais tarde.");
             }
-            return 
         }
 
-        const data = await response.json();
-        return data;
+        window.alert("Salvo com sucesso!")
         
     } catch (error) {
-        window.alert("Erro ao criar contato. Por favor, verifique sua conexão com a internet.");
+        window.alert("Ocorreu um erro ao criar contato.")
     }
 }
 

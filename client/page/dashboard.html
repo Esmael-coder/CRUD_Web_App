@@ -47,6 +47,62 @@
     
         <h3 id="none-contact-message">Nenhum contacto encontrado</h3>
 
+        <!-- modal form para editar dados -->
+         <div id="modal-overlay">
+
+             <form id="form-update">
+                <div id="form-container">
+    
+                    <!-- container para nome e email -->
+                    <div class="group-input-container">
+    
+                        <div class="label-input">
+                            <label for="name">Nome e apelido</label>
+                            <input type="text" id="name" placeholder="Esmael Monteiro">
+                            <span class="error-message">exibe mensagem de erro quando houver</span>
+                        </div>
+        
+                        <div class="label-input">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="esmael@gmail.com">
+                            <span class="error-message">exibe mensagem de erro quando houver</span>
+                        </div>
+    
+                    </div>
+    
+                    <!-- container para telefone e empresa -->
+                    <div class="group-input-container">
+    
+                        <div class="label-input">
+                            <label for="phone">Telefone</label>
+                            <input type="tel" id="phone" placeholder="234 567 321">
+                            <span class="error-message">exibe mensagem de erro quando houver</span>
+                        </div>
+        
+                        <div class="label-input">
+                            <label for="company">Empresa</label>
+                            <input type="text" id="company">
+                            <span class="error-message">exibe mensagem de erro quando houver</span>
+                        </div>
+    
+                    </div>
+    
+                    <div class="label-input input-message">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" placeholder="Mensagem..."></textarea>
+                        <span class="error-message">exibe mensagem de erro quando houver</span>
+                    </div>
+    
+                    <div class="btn-form">
+                        <button class="btn btn-form" type="submit">Atualizar</button>
+                    </div>
+                    <div class="btn-form">
+                        <button type="button" id="cancel" class="btn btn-form">Cancelar</button>
+                    </div>
+                </div>
+            </form>
+         </div>
+
     </main>
 </body>
 </html>
