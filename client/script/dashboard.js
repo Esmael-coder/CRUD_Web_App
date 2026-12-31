@@ -10,6 +10,7 @@ window.onload = async () => {
     displayContacts(contacts);
 }
 
+
 function displayContacts(contacts) {
     if (contacts.length === 0) {
         document.getElementById("none-contact-message").style.display = "block";

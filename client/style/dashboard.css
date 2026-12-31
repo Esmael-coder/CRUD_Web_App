@@ -127,6 +127,12 @@ main > #form-update {
     flex-direction: column;
 }
 
+#form-container > h4 {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
 .group-input-container{
     display: flex;
     gap: 15px;

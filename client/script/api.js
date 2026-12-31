@@ -44,7 +44,7 @@ export const createContact = async (contact) => {
 
 export const updateContact = async (contactId, updatedContact) => {
     try {
-        const response = await fetch(`${API_BASE_URL}contacts/update/${contactId}`, {
+        const response = await fetch(`${API_BASE_URL}/contacts/update/${contactId}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
@@ -57,7 +57,7 @@ export const updateContact = async (contactId, updatedContact) => {
             if(errorMessage.type === "validation_error") {
                 window.alert("Dados inválidos");
             } else if(errorMessage.type === "server_error") {
-                window.alert("Erro no servidor. Por favor, tente novamente mais tarde.");
+                window.alert("Erro no servidor.");
             } else if(response.status === 404) {
                 window.alert(errorMessage.type);
                 return;
@@ -67,7 +67,7 @@ export const updateContact = async (contactId, updatedContact) => {
         window.alert("Contato atualizado com sucesso!");
 
     } catch (error) {
-        window.alert("Erro ao atualizar contato. Por favor, verifique sua conexão com a internet.");
+        window.alert("Ocorreu um erro ao atualizar contacto");
         throw error;
     }
 }
