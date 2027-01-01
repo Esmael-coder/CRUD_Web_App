@@ -34,7 +34,7 @@ class ContactSchema(BaseModel):
 
         if not self.message.strip():
             raise ValueError("Message is required")
-        elif len(self.message) > 500:
-            raise ValueError("message max caracter: 500")
+        elif len(self.message) > 100:
+            raise ValueError("message max caracter: 100")
 
         return self

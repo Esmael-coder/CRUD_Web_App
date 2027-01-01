@@ -2,7 +2,7 @@ import { checkUsername, checkEmail, checkPhone, checkCompany,checkMessage } from
 import { getContacts, updateContact, deleteContact } from "./api.js";
 const tbody = document.getElementById("table-body")
 
-let contacts = []
+let contacts = [];
 let selectedContact = null
 
 window.onload = async () => {
@@ -12,7 +12,8 @@ window.onload = async () => {
 
 
 function displayContacts(contacts) {
-    if (contacts.length === 0) {
+
+    if (contacts === undefined || contacts.length === 0) {
         document.getElementById("none-contact-message").style.display = "block";
         return;
     }
@@ -80,10 +81,10 @@ function editContact(contactId) {
 }
 
 //function para apagar contacto
-function apagarContact(contactId) {
+async function apagarContact(contactId) {
     const confirmation = window.confirm("Tem certeza que deseja deletar este contato?");
     if (confirmation) {
-        deleteContact(contactId);
+        await deleteContact(contactId);
         window.location.reload();
     }
 }

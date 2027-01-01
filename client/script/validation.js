@@ -52,8 +52,8 @@ export function checkMessage(messageInput) {
 
     if (messageValue === '') {
         showErrorMessage(messageInput, 'A mensagem é obrigatória');
-    } else if (messageValue.length > 500) {
-        showErrorMessage(messageInput, 'Máximo de 500 caracteres');
+    } else if (messageValue.length > 100) {
+        showErrorMessage(messageInput, 'Máximo de 100 caracteres');
     }
     else {
         messageInput.parentElement.classList.remove('error');

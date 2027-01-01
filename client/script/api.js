@@ -1,6 +1,15 @@
 
 //TODO: alterar tratamento de erros e apresentação das mensagens de erro para o usuário
 const API_BASE_URL = "http://localhost:5152";
+let messageTimeout;
+
+const showApiMessage = (message) => {
+    const messageDiv = document.getElementById("api-message");
+    messageDiv.textContent = message;
+    messageDiv.classList.add("visible");
+    window.clearTimeout(messageTimeout);
+    messageTimeout = window.setTimeout(() => messageDiv.classList.remove("visible"), 4000);
+};
 
 export const getContacts = async () => {
     try {
@@ -11,7 +20,8 @@ export const getContacts = async () => {
         const data = await response.json();
         return data;
     } catch (error) {
-        alert("ocorreu um erro ao carregar contatos.");
+        showApiMessage("ocorreu um erro ao carregar contatos.");
+        return;
     }   
 };
 
@@ -29,16 +39,20 @@ export const createContact = async (contact) => {
         if (!response.ok) {
             const errorMessage = await response.json();
             if(errorMessage.type === "validation_error") {
-                window.alert("Dados inválidos");
+                showApiMessage("Dados inválidos");
             } else if(errorMessage.type === "server_error") {
-                window.alert("Erro no servidor. Por favor, tente novamente mais tarde.");
+                showApiMessage("Erro no servidor. Por favor, tente novamente mais tarde.");
+            } else if(errorMessage.type === "conflict") {
+                showApiMessage("Não é possível criar contato. Esse contacto já existe.");
             }
+            return;
         }
 
-        window.alert("Salvo com sucesso!")
+        showApiMessage("Salvo com sucesso!")
         
     } catch (error) {
-        window.alert("Ocorreu um erro ao criar contato.")
+        showApiMessage("Ocorreu um erro ao criar contato.")
+        return;
     }
 }
 
@@ -55,20 +69,23 @@ export const updateContact = async (contactId, updatedContact) => {
         if (!response.ok) {
             const errorMessage = await response.json();
             if(errorMessage.type === "validation_error") {
-                window.alert("Dados inválidos");
+                showApiMessage("Dados inválidos");
             } else if(errorMessage.type === "server_error") {
-                window.alert("Erro no servidor.");
+                showApiMessage("Erro no servidor.");
             } else if(response.status === 404) {
-                window.alert(errorMessage.type);
+                showApiMessage(errorMessage.type);
+                return;
+            } else if(errorMessage.type === "conflict") {
+                showApiMessage("Não é possível criar contato. Esse contacto já existe.");
                 return;
             }
         }
         
-        window.alert("Contato atualizado com sucesso!");
+        showApiMessage("Contato atualizado com sucesso!");
 
     } catch (error) {
-        window.alert("Ocorreu um erro ao atualizar contacto");
-        throw error;
+        showApiMessage("Ocorreu um erro ao atualizar contacto");
+        return;
     }
 }
 
@@ -81,16 +98,17 @@ export const deleteContact = async (contactId) => {
         if (!response.ok) {
             const errorMessage = await response.json();
             if(errorMessage.type === "server_error") {
-                window.alert("Erro no servidor. Por favor, tente novamente mais tarde.");
+                showApiMessage("Erro no servidor. Por favor, tente novamente mais tarde.");
             } else if(response.status === 404) {
-                window.alert(errorMessage.type);
+                showApiMessage(errorMessage.type);
                 return;
             }
         }
         
-        window.alert("Contato deletado com sucesso!");
+        showApiMessage("Contato deletado com sucesso!");
 
     } catch (error) {
-        window.alert("Erro ao deletar contato. Por favor, verifique sua conexão com a internet.");
+        showApiMessage("Erro ao deletar contato.");
+        return;
     }
 }

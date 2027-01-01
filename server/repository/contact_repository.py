@@ -14,6 +14,14 @@ def get_contact_by_id(contact_id):
     conn.close()
     return dict(contact) if contact else None
 
+def get_contact_by_email(email):
+    conn = get_db_connection()
+    contact = conn.execute(
+        "SELECT * FROM contacts WHERE email = ?", (email,)
+    ).fetchone()
+    conn.close()
+    return dict(contact) if contact else None
+
 def create_contact(contact_data):
     conn = get_db_connection()
     cursor = conn.cursor()
