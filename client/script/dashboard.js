@@ -1,4 +1,4 @@
-import { checkUsername, checkEmail, checkPhone, checkCompany,checkMessage } from "./validation.js";
+import { checkUsername, checkEmail, checkPhone, checkCompany } from "./validation.js";
 import { getContacts, updateContact, deleteContact } from "./api.js";
 const tbody = document.getElementById("table-body")
 
@@ -59,7 +59,6 @@ const nameInput = document.getElementById('name');
 const emailInput = document.getElementById('email');
 const phoneInput = document.getElementById('phone');
 const companyInput = document.getElementById('company');
-const messageInput = document.getElementById('message');
 const form = document.getElementById("form-update")
 
 //function para atualizar contacto
@@ -74,7 +73,6 @@ function editContact(contactId) {
     emailInput.value = contact.email;
     phoneInput.value = contact.phone;
     companyInput.value = contact.company;
-    messageInput.value = contact.message;
 
     openModal()
     
@@ -108,12 +106,13 @@ form.addEventListener("submit", async (event) => {
 
     if (!isValid) return;
 
+    const currentContact = contacts.find(contact => contact.id === selectedContact);
     const contactData = {
         name: nameInput.value,
         email: emailInput.value,
         phone: phoneInput.value,
         company: companyInput.value,
-        message: messageInput.value
+        message: currentContact.message
     };
 
     try {
@@ -141,7 +140,6 @@ function validateForm() {
     checkEmail(emailInput);
     checkPhone(phoneInput);
     checkCompany(companyInput);
-    checkMessage(messageInput);
 
     const formItems = [ ...form.querySelectorAll('.label-input') ];
     const isValid = formItems.every((formItem) => {
