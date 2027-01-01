@@ -7,7 +7,7 @@ from flask_cors import CORS
 
 app = Flask(__name__)
 
-CORS(app, origins=["http://127.0.0.1:5500"])
+CORS(app, origins="*")
 
 
 app.config["DATABASE_URL"] = str(Path(__file__).parent / "instance" / "database.db")
