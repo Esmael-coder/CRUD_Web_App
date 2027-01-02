@@ -60,7 +60,6 @@ Os dados são validados no frontend e novamente no servidor:
 | Método | Rota | Operação |
 | --- | --- | --- |
 | `GET` | `/contacts` | Lista todos os contactos |
-| `GET` | `/contacts/<contact_id>` | Consulta um contacto |
 | `POST` | `/contacts/register` | Regista um contacto |
 | `PUT` | `/contacts/update/<contact_id>` | Atualiza um contacto |
 | `DELETE` | `/contacts/delete/<contact_id>` | Elimina um contacto |
